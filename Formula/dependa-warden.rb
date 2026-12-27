@@ -4,10 +4,10 @@ class DependaWarden < Formula
   desc "Audit and update dependencies across local Node.js projects"
   homepage "https://github.com/sabbaken/dependa-warden"
   url "https://github.com/sabbaken/dependa-warden/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "9ea0eaf564d219af446d97d4f544bd0d8cf63b0fc31ba9b69c55e9dac8678b15"
+  sha256 "7b31b2f9145865e7b8a579adfa2036982eb1b1efdffdabb6bf45a765535137b9"
 
-  depends_on "pnpm" => :build
-  depends_on "node"
+  depends_on "pnpm@12" => :build
+  depends_on "node@26"
 
   def install
     system "pnpm", "install", "--prod", "--frozen-lockfile", "--ignore-scripts",
@@ -17,7 +17,7 @@ class DependaWarden < Formula
     # PATH itself stays as it is, for the tools that an update runs in a project.
     (bin/"dependa-warden").write <<~SH
       #!/bin/sh
-      exec "#{formula_opt_bin("node")}/node" "#{libexec}/src/cli.ts" "$@"
+      exec "#{formula_opt_bin("node@26")}/node" "#{libexec}/src/cli.ts" "$@"
     SH
   end
 
