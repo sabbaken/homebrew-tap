@@ -3,8 +3,8 @@
 class DependaWarden < Formula
   desc "Audit and update dependencies across local Node.js projects"
   homepage "https://github.com/sabbaken/dependa-warden"
-  url "https://github.com/sabbaken/dependa-warden/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "7b31b2f9145865e7b8a579adfa2036982eb1b1efdffdabb6bf45a765535137b9"
+  url "https://github.com/sabbaken/dependa-warden/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "72330878d3b036d402492dcabfc4788f4db5c817b841f9d41d96ad3e0d4e450d"
 
   depends_on "pnpm@12" => :build
   depends_on "node@26"
